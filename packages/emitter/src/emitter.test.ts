@@ -3,7 +3,7 @@ import {Emitter} from './emitter';
 
 describe('Emitter', () => {
   it('should add listeners and return listener count', () => {
-    const emitter = new Emitter<[string]>();
+    const emitter = new Emitter<string>();
     expect(emitter.listenerCount).toBe(0);
 
     const sub = emitter.subscribe(vi.fn());
@@ -14,18 +14,18 @@ describe('Emitter', () => {
   });
 
   it('should emit events to subscribed listeners', () => {
-    const emitter = new Emitter<[string, number]>();
+    const emitter = new Emitter<string>();
     const listener = vi.fn();
 
     emitter.subscribe(listener);
-    emitter.emit('hello', 42);
+    emitter.emit('hello');
 
-    expect(listener).toHaveBeenCalledWith('hello', 42);
+    expect(listener).toHaveBeenCalledWith('hello');
     expect(listener).toHaveBeenCalledOnce();
   });
 
   it('should allow manual unsubscribe', () => {
-    const emitter = new Emitter<[string]>();
+    const emitter = new Emitter<string>();
     const listener = vi.fn();
 
     emitter.subscribe(listener);
@@ -39,7 +39,7 @@ describe('Emitter', () => {
   });
 
   it('should only fire once for .once() subscription', () => {
-    const emitter = new Emitter<[number]>();
+    const emitter = new Emitter<number>();
     const listener = vi.fn();
 
     emitter.once(listener);
@@ -54,7 +54,7 @@ describe('Emitter', () => {
   });
 
   it('should clear all listeners', () => {
-    const emitter = new Emitter<[]>();
+    const emitter = new Emitter<void>();
     emitter.subscribe(vi.fn());
     emitter.subscribe(vi.fn());
 

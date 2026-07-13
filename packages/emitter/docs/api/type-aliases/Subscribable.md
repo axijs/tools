@@ -8,7 +8,7 @@
 
 > **Subscribable**\<`T`\> = `object`
 
-Defined in: types.ts:6
+Defined in: types.ts:9
 
 Defines the public, read-only contract for an event emitter.
 It allows subscribing to an event but not emitting it.
@@ -17,9 +17,9 @@ It allows subscribing to an event but not emitting it.
 
 ### T
 
-`T` *extends* `any`[]
+`T`
 
-A tuple representing the types of the event arguments.
+The type of the emitted value.
 
 ## Properties
 
@@ -27,7 +27,7 @@ A tuple representing the types of the event arguments.
 
 > `readonly` **listenerCount**: `number`
 
-Defined in: types.ts:7
+Defined in: types.ts:10
 
 ## Methods
 
@@ -35,7 +35,7 @@ Defined in: types.ts:7
 
 > **clear**(): `void`
 
-Defined in: types.ts:17
+Defined in: types.ts:20
 
 #### Returns
 
@@ -47,7 +47,7 @@ Defined in: types.ts:17
 
 > **subscribe**(`listener`): [`Unsubscribable`](../interfaces/Unsubscribable.md)
 
-Defined in: types.ts:13
+Defined in: types.ts:16
 
 Subscribes a listener to this event.
 
@@ -55,7 +55,7 @@ Subscribes a listener to this event.
 
 ##### listener
 
-(...`args`) => `void`
+(`value`) => `void`
 
 #### Returns
 
@@ -69,13 +69,13 @@ A function to unsubscribe the listener.
 
 > **unsubscribe**(`listener`): `boolean`
 
-Defined in: types.ts:15
+Defined in: types.ts:18
 
 #### Parameters
 
 ##### listener
 
-(...`args`) => `void`
+(`value`) => `void`
 
 #### Returns
 

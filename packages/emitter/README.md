@@ -19,9 +19,10 @@ yarn add @axijs/emitter
 
 ## Features
 
-- **Strictly Typed**: Full TypeScript support for event arguments.
+- **Strictly Typed**: Full TypeScript support for emitted values.
 - **No Magic Strings**: Object-based emitters instead of string keys (e.g., `on('event-name')`).
 - **State Emitting**: `StateEmitter` remembers the last emitted value and immediately triggers new subscribers.
+- **Distinct Updates**: `StateEmitter` can optionally skip emitting unchanged values.
 - **Composite Subscriptions**: Easily group multiple subscriptions and teardown logic into a single `Subscription` object to prevent memory leaks.
 
 ## Usage
@@ -32,23 +33,18 @@ Create an isolated, strongly-typed event emitter.
 ```typescript
 import { Emitter } from '@axijs/emitter';
 
-// Define an emitter that expects a string and a number
-const onPlayerMove = new Emitter<[string, number]>();
+const onPlayerMove = new Emitter<string>();
 
-// Subscribe to the event
-const sub = onPlayerMove.subscribe((player, x) => {
-  console.log(`${player} moved to ${x}`);
+const sub = onPlayerMove.subscribe((player) => {
+  console.log(`Player moved: ${player}`);
 });
 
-// Fire the event
-onPlayerMove.emit('Alice', 10); 
+onPlayerMove.emit('Alice');
 
-// Subscribe to fire only once
-onPlayerMove.once((player, x) => {
+onPlayerMove.once((player) => {
   console.log('This will only run once!');
 });
 
-// Unsubscribe when no longer needed
 sub.unsubscribe();
 ```
 
@@ -59,19 +55,61 @@ It holds the latest value and immediately provides it to new subscribers.
 ```typescript
 import { StateEmitter } from '@axijs/emitter';
 
-// Initialize with a default state
-const health = new StateEmitter<[number]>([100]);
+const health = new StateEmitter<number>(100);
 
-// New subscribers immediately receive the current state (100)
 health.subscribe((currentHealth) => {
-  console.log(`Health is: ${currentHealth}`);
+  console.log(`Health is: ${currentHealth}`); // Immediately logs: "Health is: 100"
 });
 
-// Emit a new state. All listeners will be notified.
-health.emit(80);
+health.emit(80); // Logs: "Health is: 80"
 
-// Get current state synchronously without subscribing
-console.log(health.value); // [80]
+console.log(health.value); // 80
+```
+
+#### Distinct Values & Custom Comparison
+You can prevent the emitter from firing consecutively with the same value by using the `StateEmitterOptions`.
+
+```typescript
+export interface StateEmitterOptions<T> {
+  distinct?: boolean;
+  compare?: (prev: T, next: T) => boolean;
+}
+```
+
+When `distinct: true` is set, the emitter checks if the new value is the same as the previous one. 
+**By default, it uses simple reference equality (`Object.is`)**, which is fast and works perfectly for primitives.
+
+```typescript
+// Prevents emitting the same primitive value twice
+const status = new StateEmitter('idle', { distinct: true });
+status.emit('idle'); // Ignored
+```
+
+For complex objects, or if you want to apply custom comparison logic, you can provide a `compare` callback.
+This is useful when you only care about specific fields changing (like an `id`) or when using a deep equal function from a library.
+
+```typescript
+interface User {
+  id: number;
+  name: string;
+}
+
+const activeUser = new StateEmitter<User>(
+  { id: 1, name: 'Alice' }, 
+  {
+    distinct: true,
+    // Custom logic: objects are considered the same if their IDs match
+    compare: (prev, next) => prev.id === next.id
+  }
+);
+
+activeUser.subscribe(user => console.log('User changed:', user.name));
+
+// Will NOT emit, because the 'id' is still 1
+activeUser.emit({ id: 1, name: 'Alice Updated' });
+
+// WILL emit, because the 'id' has changed
+activeUser.emit({ id: 2, name: 'Bob' });
 ```
 
 ### 3. Composite Subscriptions
@@ -80,8 +118,8 @@ Group multiple unsubscriptions together. Very useful for cleaning up UI componen
 ```typescript
 import { Emitter, Subscription } from '@axijs/emitter';
 
-const onJump = new Emitter<[]>();
-const onShoot = new Emitter<[]>();
+const onJump = new Emitter<void>();
+const onShoot = new Emitter<void>();
 
 const masterSub = new Subscription();
 

@@ -1,6 +1,6 @@
 {
   "name": "@axijs/emitter",
-  "version": "1.0.1",
+  "version": "1.1.1",
   "description": "A minimalistic, type-safe library for single-event and state emitting",
   "license": "MIT",
   "homepage": "https://github.com/axijs/tools/tree/main/packages/emitter",
@@ -9,8 +9,7 @@
     "url": "https://github.com/axijs/tools.git",
     "directory": "packages/emitter"
   },
-  "keywords": [
-  ],
+  "keywords": [],
   "types": "./dist/index.d.ts",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",

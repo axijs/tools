@@ -19,9 +19,9 @@ It does not manage state, it only manages subscribers and event dispatching.
 
 ### T
 
-`T` *extends* `any`[]
+`T` = `void`
 
-A tuple representing the types of the event arguments.
+The type of the emitted value.
 
 ## Implements
 
@@ -79,7 +79,7 @@ Clears all listeners.
 
 ### emit()
 
-> **emit**(...`args`): `void`
+> **emit**(`value`): `void`
 
 Defined in: emitter.ts:52
 
@@ -87,9 +87,9 @@ Dispatches the event to all subscribed listeners.
 
 #### Parameters
 
-##### args
+##### value
 
-...`T`
+`T`
 
 #### Returns
 
@@ -109,7 +109,7 @@ Subscribes a listener that triggers only once and then automatically unsubscribe
 
 ##### listener
 
-(...`args`) => `void`
+[`ListenerType`](../type-aliases/ListenerType.md)\<`T`\>
 
 The callback function to execute once.
 
@@ -133,7 +133,7 @@ Subscribes a listener to this event.
 
 ##### listener
 
-(...`args`) => `void`
+[`ListenerType`](../type-aliases/ListenerType.md)\<`T`\>
 
 #### Returns
 
@@ -153,19 +153,19 @@ A Subscription object to manage the unsubscription.
 
 Defined in: emitter.ts:45
 
-Manually unsubscribe by listener
+Manually unsubscribe by listener.
 
 #### Parameters
 
 ##### listener
 
-(...`args`) => `void`
+[`ListenerType`](../type-aliases/ListenerType.md)\<`T`\>
 
 #### Returns
 
 `boolean`
 
-returns true if an listener has been removed, or false if the listener does not exist.
+returns true if a listener has been removed, or false if it does not exist.
 
 #### Implementation of
 

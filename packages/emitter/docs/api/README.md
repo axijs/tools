@@ -12,8 +12,10 @@
 
 ## Interfaces
 
+- [StateEmitterOptions](interfaces/StateEmitterOptions.md)
 - [Unsubscribable](interfaces/Unsubscribable.md)
 
 ## Type Aliases
 
+- [ListenerType](type-aliases/ListenerType.md)
 - [Subscribable](type-aliases/Subscribable.md)

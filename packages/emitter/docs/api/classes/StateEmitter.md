@@ -6,7 +6,7 @@
 
 # Class: StateEmitter\<T\>
 
-Defined in: state-emitter.ts:9
+Defined in: state-emitter.ts:13
 
 An Emitter that stores the last emitted value.
 New subscribers immediately receive the last value upon subscription.
@@ -19,15 +19,15 @@ New subscribers immediately receive the last value upon subscription.
 
 ### T
 
-`T` *extends* `any`[]
+`T`
 
 ## Constructors
 
 ### Constructor
 
-> **new StateEmitter**\<`T`\>(`initialValue?`): `StateEmitter`\<`T`\>
+> **new StateEmitter**\<`T`\>(`initialValue?`, `options?`): `StateEmitter`\<`T`\>
 
-Defined in: state-emitter.ts:15
+Defined in: state-emitter.ts:22
 
 #### Parameters
 
@@ -36,6 +36,12 @@ Defined in: state-emitter.ts:15
 `T`
 
 Optional initial value to set.
+
+##### options?
+
+[`StateEmitterOptions`](../interfaces/StateEmitterOptions.md)\<`T`\> = `{}`
+
+Optional behavior flags.
 
 #### Returns
 
@@ -73,7 +79,7 @@ Returns the number of listeners.
 
 > **get** **value**(): `T` \| `undefined`
 
-Defined in: state-emitter.ts:23
+Defined in: state-emitter.ts:32
 
 Gets the current value synchronously without subscribing.
 
@@ -87,7 +93,7 @@ Gets the current value synchronously without subscribing.
 
 > **clear**(): `void`
 
-Defined in: state-emitter.ts:51
+Defined in: state-emitter.ts:64
 
 Clears all listeners.
 
@@ -103,19 +109,19 @@ Clears all listeners.
 
 ### emit()
 
-> **emit**(...`args`): `void`
+> **emit**(`value`): `void`
 
-Defined in: state-emitter.ts:31
+Defined in: state-emitter.ts:40
 
 Updates the state and notifies all listeners.
 
 #### Parameters
 
-##### args
+##### value
 
-...`T`
+`T`
 
-The new value(s).
+The new value.
 
 #### Returns
 
@@ -139,7 +145,7 @@ Subscribes a listener that triggers only once and then automatically unsubscribe
 
 ##### listener
 
-(...`args`) => `void`
+[`ListenerType`](../type-aliases/ListenerType.md)\<`T`\>
 
 The callback function to execute once.
 
@@ -159,7 +165,7 @@ A Subscription object (can be used to cancel before the event fires).
 
 > **subscribe**(`listener`): [`Subscription`](Subscription.md)
 
-Defined in: state-emitter.ts:41
+Defined in: state-emitter.ts:54
 
 Subscribes to the event. If a value exists, the listener is called immediately.
 
@@ -167,7 +173,7 @@ Subscribes to the event. If a value exists, the listener is called immediately.
 
 ##### listener
 
-(...`args`) => `void`
+(`value`) => `void`
 
 The callback function.
 
@@ -189,19 +195,19 @@ A Subscription object.
 
 Defined in: emitter.ts:45
 
-Manually unsubscribe by listener
+Manually unsubscribe by listener.
 
 #### Parameters
 
 ##### listener
 
-(...`args`) => `void`
+[`ListenerType`](../type-aliases/ListenerType.md)\<`T`\>
 
 #### Returns
 
 `boolean`
 
-returns true if an listener has been removed, or false if the listener does not exist.
+returns true if a listener has been removed, or false if it does not exist.
 
 #### Inherited from
 
