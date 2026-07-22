@@ -8,10 +8,13 @@
 
 > **isEmpty**(`value`): `boolean`
 
-Defined in: guards.ts:103
+Defined in: guards.ts:136
 
 Checks if a value is empty.
-Returns `true` for `null`, `undefined`, empty strings, empty arrays, and objects with no own enumerable properties.
+Returns `true` for `null`, `undefined`, empty strings, empty arrays, empty Maps / Sets,
+and objects with no own enumerable properties.
+
+Complex objects like DOM elements or class instances are never considered empty.
 
 ## Parameters
 

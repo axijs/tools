@@ -114,6 +114,16 @@ export function isSet(value: unknown): value is Set<unknown> {
 }
 
 /**
+ * Antonym typed version of the isEmpty guard
+ *
+ * @param value - The value to check.
+ * @returns  `true` if the value is not empty, otherwise `false`.
+ */
+export function isNotEmpty<T>(value: T | null | undefined): value is NonNullable<T> {
+  return !isEmpty(value);
+}
+
+/**
  * Checks if a value is empty.
  * Returns `true` for `null`, `undefined`, empty strings, empty arrays, empty Maps / Sets,
  * and objects with no own enumerable properties.
