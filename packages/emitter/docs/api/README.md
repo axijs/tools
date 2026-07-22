@@ -6,6 +6,7 @@
 
 ## Classes
 
+- [AsyncEmitter](classes/AsyncEmitter.md)
 - [Emitter](classes/Emitter.md)
 - [StateEmitter](classes/StateEmitter.md)
 - [Subscription](classes/Subscription.md)
@@ -13,9 +14,9 @@
 ## Interfaces
 
 - [StateEmitterOptions](interfaces/StateEmitterOptions.md)
+- [Subscribable](interfaces/Subscribable.md)
 - [Unsubscribable](interfaces/Unsubscribable.md)
 
 ## Type Aliases
 
-- [ListenerType](type-aliases/ListenerType.md)
-- [Subscribable](type-aliases/Subscribable.md)
+- [Listener](type-aliases/Listener.md)

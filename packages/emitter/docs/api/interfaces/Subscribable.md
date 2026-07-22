@@ -4,11 +4,9 @@
 
 [@axijs/emitter](../README.md) / Subscribable
 
-# Type Alias: Subscribable\<T\>
+# Interface: Subscribable\<T\>
 
-> **Subscribable**\<`T`\> = `object`
-
-Defined in: types.ts:9
+Defined in: types.ts:8
 
 Defines the public, read-only contract for an event emitter.
 It allows subscribing to an event but not emitting it.
@@ -27,7 +25,7 @@ The type of the emitted value.
 
 > `readonly` **listenerCount**: `number`
 
-Defined in: types.ts:10
+Defined in: types.ts:9
 
 ## Methods
 
@@ -35,7 +33,7 @@ Defined in: types.ts:10
 
 > **clear**(): `void`
 
-Defined in: types.ts:20
+Defined in: types.ts:19
 
 #### Returns
 
@@ -45,9 +43,9 @@ Defined in: types.ts:20
 
 ### subscribe()
 
-> **subscribe**(`listener`): [`Unsubscribable`](../interfaces/Unsubscribable.md)
+> **subscribe**(`listener`): [`Unsubscribable`](Unsubscribable.md)
 
-Defined in: types.ts:16
+Defined in: types.ts:15
 
 Subscribes a listener to this event.
 
@@ -55,11 +53,11 @@ Subscribes a listener to this event.
 
 ##### listener
 
-(`value`) => `void`
+[`Listener`](../type-aliases/Listener.md)\<`T`\>
 
 #### Returns
 
-[`Unsubscribable`](../interfaces/Unsubscribable.md)
+[`Unsubscribable`](Unsubscribable.md)
 
 A function to unsubscribe the listener.
 
@@ -69,13 +67,13 @@ A function to unsubscribe the listener.
 
 > **unsubscribe**(`listener`): `boolean`
 
-Defined in: types.ts:18
+Defined in: types.ts:17
 
 #### Parameters
 
 ##### listener
 
-(`value`) => `void`
+[`Listener`](../type-aliases/Listener.md)\<`T`\>
 
 #### Returns
 

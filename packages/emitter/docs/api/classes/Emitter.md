@@ -13,6 +13,7 @@ It does not manage state, it only manages subscribers and event dispatching.
 
 ## Extended by
 
+- [`AsyncEmitter`](AsyncEmitter.md)
 - [`StateEmitter`](StateEmitter.md)
 
 ## Type Parameters
@@ -25,7 +26,7 @@ The type of the emitted value.
 
 ## Implements
 
-- [`Subscribable`](../type-aliases/Subscribable.md)\<`T`\>
+- [`Subscribable`](../interfaces/Subscribable.md)\<`T`\>
 
 ## Constructors
 
@@ -36,6 +37,14 @@ The type of the emitted value.
 #### Returns
 
 `Emitter`\<`T`\>
+
+## Properties
+
+### listeners
+
+> `protected` **listeners**: `Set`\<[`Listener`](../type-aliases/Listener.md)\<`T`\>\>
+
+Defined in: emitter.ts:10
 
 ## Accessors
 
@@ -55,7 +64,7 @@ Returns the number of listeners.
 
 #### Implementation of
 
-`Subscribable.listenerCount`
+[`Subscribable`](../interfaces/Subscribable.md).[`listenerCount`](../interfaces/Subscribable.md#listenercount)
 
 ## Methods
 
@@ -73,7 +82,7 @@ Clears all listeners.
 
 #### Implementation of
 
-`Subscribable.clear`
+[`Subscribable`](../interfaces/Subscribable.md).[`clear`](../interfaces/Subscribable.md#clear)
 
 ***
 
@@ -109,7 +118,7 @@ Subscribes a listener that triggers only once and then automatically unsubscribe
 
 ##### listener
 
-[`Listener`](../type-aliases/ListenerType.md)\<`T`\>
+[`Listener`](../type-aliases/Listener.md)\<`T`\>
 
 The callback function to execute once.
 
@@ -133,7 +142,7 @@ Subscribes a listener to this event.
 
 ##### listener
 
-[`Listener`](../type-aliases/ListenerType.md)\<`T`\>
+[`Listener`](../type-aliases/Listener.md)\<`T`\>
 
 #### Returns
 
@@ -143,7 +152,7 @@ A Subscription object to manage the unsubscription.
 
 #### Implementation of
 
-`Subscribable.subscribe`
+[`Subscribable`](../interfaces/Subscribable.md).[`subscribe`](../interfaces/Subscribable.md#subscribe)
 
 ***
 
@@ -159,7 +168,7 @@ Manually unsubscribe by listener.
 
 ##### listener
 
-[`Listener`](../type-aliases/ListenerType.md)\<`T`\>
+[`Listener`](../type-aliases/Listener.md)\<`T`\>
 
 #### Returns
 
@@ -169,4 +178,4 @@ returns true if a listener has been removed, or false if it does not exist.
 
 #### Implementation of
 
-`Subscribable.unsubscribe`
+[`Subscribable`](../interfaces/Subscribable.md).[`unsubscribe`](../interfaces/Subscribable.md#unsubscribe)

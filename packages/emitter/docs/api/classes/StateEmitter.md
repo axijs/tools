@@ -51,6 +51,18 @@ Optional behavior flags.
 
 [`Emitter`](Emitter.md).[`constructor`](Emitter.md#constructor)
 
+## Properties
+
+### listeners
+
+> `protected` **listeners**: `Set`\<[`Listener`](../type-aliases/Listener.md)\<`T`\>\>
+
+Defined in: emitter.ts:10
+
+#### Inherited from
+
+[`Emitter`](Emitter.md).[`listeners`](Emitter.md#listeners)
+
 ## Accessors
 
 ### listenerCount
@@ -145,7 +157,7 @@ Subscribes a listener that triggers only once and then automatically unsubscribe
 
 ##### listener
 
-[`Listener`](../type-aliases/ListenerType.md)\<`T`\>
+[`Listener`](../type-aliases/Listener.md)\<`T`\>
 
 The callback function to execute once.
 
@@ -201,7 +213,7 @@ Manually unsubscribe by listener.
 
 ##### listener
 
-[`Listener`](../type-aliases/ListenerType.md)\<`T`\>
+[`Listener`](../type-aliases/Listener.md)\<`T`\>
 
 #### Returns
 

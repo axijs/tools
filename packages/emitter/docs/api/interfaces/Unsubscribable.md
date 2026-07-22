@@ -6,7 +6,7 @@
 
 # Interface: Unsubscribable
 
-Defined in: types.ts:26
+Defined in: types.ts:25
 
 Describes an object that can be unsubscribed from.
 
@@ -16,7 +16,7 @@ Describes an object that can be unsubscribed from.
 
 > **unsubscribe**(): `void`
 
-Defined in: types.ts:27
+Defined in: types.ts:26
 
 #### Returns
 
