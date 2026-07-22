@@ -1,4 +1,5 @@
 export * from './types'
 export * from './subscription'
 export * from './emitter'
+export * from './async-emitter'
 export * from './state-emitter'

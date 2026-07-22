@@ -109,7 +109,7 @@ Subscribes a listener that triggers only once and then automatically unsubscribe
 
 ##### listener
 
-[`ListenerType`](../type-aliases/ListenerType.md)\<`T`\>
+[`Listener`](../type-aliases/ListenerType.md)\<`T`\>
 
 The callback function to execute once.
 
@@ -133,7 +133,7 @@ Subscribes a listener to this event.
 
 ##### listener
 
-[`ListenerType`](../type-aliases/ListenerType.md)\<`T`\>
+[`Listener`](../type-aliases/ListenerType.md)\<`T`\>
 
 #### Returns
 
@@ -159,7 +159,7 @@ Manually unsubscribe by listener.
 
 ##### listener
 
-[`ListenerType`](../type-aliases/ListenerType.md)\<`T`\>
+[`Listener`](../type-aliases/ListenerType.md)\<`T`\>
 
 #### Returns
 

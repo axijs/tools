@@ -1,4 +1,4 @@
-import {ListenerType, Subscribable} from './types';
+import {Listener, Subscribable} from './types';
 import {Subscription} from './subscription';
 
 /**
@@ -7,7 +7,7 @@ import {Subscription} from './subscription';
  * @template T The type of the emitted value.
  */
 export class Emitter<T = void> implements Subscribable<T> {
-  private listeners: Set<ListenerType<T>> = new Set();
+  protected listeners: Set<Listener<T>> = new Set();
 
   /**
    * Returns the number of listeners.
@@ -20,7 +20,7 @@ export class Emitter<T = void> implements Subscribable<T> {
    * Subscribes a listener to this event.
    * @returns A Subscription object to manage the unsubscription.
    */
-  subscribe(listener: ListenerType<T>): Subscription {
+  subscribe(listener: Listener<T>): Subscription {
     this.listeners.add(listener);
     return new Subscription(() => this.unsubscribe(listener));
   }
@@ -30,7 +30,7 @@ export class Emitter<T = void> implements Subscribable<T> {
    * @param listener The callback function to execute once.
    * @returns A Subscription object (can be used to cancel before the event fires).
    */
-  once(listener: ListenerType<T>): Subscription {
+  once(listener: Listener<T>): Subscription {
     const wrapper = (value: T) => {
       this.unsubscribe(wrapper);
       listener(value);
@@ -42,7 +42,7 @@ export class Emitter<T = void> implements Subscribable<T> {
    * Manually unsubscribe by listener.
    * @returns returns true if a listener has been removed, or false if it does not exist.
    */
-  unsubscribe(listener: ListenerType<T>): boolean {
+  unsubscribe(listener: Listener<T>): boolean {
     return this.listeners.delete(listener);
   }
 
