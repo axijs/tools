@@ -78,14 +78,32 @@ if (isIterable(data)) {
 
 ### 3. Emptiness Check
 
-A single utility to check if a value is conceptually "empty".
+A pair of utilities to check whether a value is conceptually "empty" or not.
 
 ```typescript
-import {isEmpty} from '@axijs/ensure';
+import {isEmpty, isNotEmpty} from '@axijs/ensure';
 
 isEmpty({}); // true
 isEmpty(0); // false
 isEmpty(false); // false
+
+isNotEmpty({name: 'Alex'}); // true
+isNotEmpty([]); // false
+```
+
+### 4. Value Normalization
+
+Normalize values to a consistent format when an API accepts either a single value or an array of values.
+
+```typescript
+import {ensureArray, toDelimitedString} from '@axijs/ensure';
+
+ensureArray('item'); // ['item']
+ensureArray(['one', 'two']); // ['one', 'two']
+
+toDelimitedString('item'); // 'item'
+toDelimitedString(['one', 'two']); // 'one/two'
+toDelimitedString(['one', 'two'], ' | '); // 'one | two'
 ```
 
 ## API Documentation

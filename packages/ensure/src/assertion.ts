@@ -48,3 +48,39 @@ export function throwIfEmpty<T>(value: T, message: string): asserts value is Non
 export function throwError(message: string): never {
   throw new Error(message);
 }
+
+
+/**
+ * Wraps an action in a try-catch block to add contextual information to any errors.
+ * 
+ * @param action The function to execute.
+ * @param contextMessage A message describing the context in which the action is performed.
+ * @returns The result of the action if it succeeds.
+ * @throws An enriched error with the original error as its `cause`.
+ */
+export function withErrorContext<T>(action: () => T, contextMessage: string): T {
+  try {
+    return action();
+  } catch (e) {
+    throw new Error(contextMessage, { cause: e });
+  }
+}
+
+/**
+ * Wraps an asynchronous action and adds contextual information to any error.
+ *
+ * @param action The asynchronous function to execute.
+ * @param contextMessage A message describing the context in which the action is performed.
+ * @returns A promise containing the action result if it succeeds.
+ * @throws An enriched error with the original error as its `cause`.
+ */
+export async function withAsyncErrorContext<T>(
+  action: () => Promise<T>,
+  contextMessage: string
+): Promise<T> {
+  try {
+    return await action();
+  } catch (e) {
+    throw new Error(contextMessage, { cause: e });
+  }
+}
